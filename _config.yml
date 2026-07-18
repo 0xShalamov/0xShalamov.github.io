@@ -1,0 +1,35 @@
+title: "SHALAMOV / LOG"
+short_title: "S/LOG"
+description: "A personal journal about technology, information security, and ideas worth thinking through."
+author: "shalamov"
+lang: "en"
+timezone: "Europe/Moscow"
+
+# Leave empty for a username.github.io repository and a custom domain.
+# For project pages, use: baseurl: "/repository-name"
+url: ""
+baseurl: ""
+
+permalink: /writing/:title/
+markdown: kramdown
+kramdown:
+  input: GFM
+  syntax_highlighter: rouge
+
+defaults:
+  - scope:
+      path: ""
+      type: posts
+    values:
+      layout: post
+
+exclude:
+  - README.md
+  - Gemfile
+  - Gemfile.lock
+  - LICENSE
+  - CNAME.example
+
+social:
+  github: "https://github.com/your-username"
+  twitter: "https://x.com/your-username"

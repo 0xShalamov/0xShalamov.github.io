@@ -1,0 +1,21 @@
+<header class="site-header" data-header>
+  <a class="site-mark" href="{{ '/' | relative_url }}" aria-label="Home">
+    <span aria-hidden="true">[</span>
+    <span>{{ site.short_title | default: 'S/LOG' }}</span>
+    <span aria-hidden="true">]</span>
+  </a>
+
+  <nav class="desktop-nav" aria-label="Primary navigation">
+    <a href="{{ '/writing/' | relative_url }}"{% if page.url contains '/writing' %} aria-current="page"{% endif %}>Writing</a>
+    <a href="{{ '/about/' | relative_url }}"{% if page.url contains '/about' %} aria-current="page"{% endif %}>About</a>
+  </nav>
+
+  <div class="header-actions">
+    <button class="key-button" type="button" data-search-open aria-label="Open search">
+      Find <kbd>F</kbd>
+    </button>
+    <button class="key-button key-button--menu" type="button" data-menu-open aria-label="Open menu">
+      Menu <kbd>M</kbd>
+    </button>
+  </div>
+</header>

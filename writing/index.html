@@ -1,0 +1,36 @@
+---
+layout: default
+title: "Writing"
+description: "An archive of every note and article."
+permalink: /writing/
+---
+<section class="page-intro writing-intro">
+  <p class="mono page-index">/ Writing</p>
+  <h1>An archive of ideas,<br>observations, and notes.</h1>
+  <p class="page-lead">Everything from short field notes to in-depth explorations.</p>
+</section>
+
+<section class="writing-archive">
+  <aside class="archive-sidebar mono">
+    <p>[{{ site.posts | size }}] entries</p>
+    <p>Newest first</p>
+    <button type="button" class="inline-search" data-search-open>Find <kbd>F</kbd></button>
+  </aside>
+
+  <div class="writing-list">
+    {% for post in site.posts %}
+      <article class="writing-item" data-reveal>
+        <div class="writing-item-meta mono">
+          <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: '%d.%m.%Y' }}</time>
+          <span>{{ post.reading_time | default: '4 min' }}</span>
+        </div>
+        <h2><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h2>
+        <p>{{ post.description | default: post.excerpt | strip_html | truncate: 190 }}</p>
+        <div class="writing-item-foot mono">
+          <span>{{ post.category | default: 'Note' }}</span>
+          <a href="{{ post.url | relative_url }}" aria-label="Read {{ post.title }}">Open ↗</a>
+        </div>
+      </article>
+    {% endfor %}
+  </div>
+</section>

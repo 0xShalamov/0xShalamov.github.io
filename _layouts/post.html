@@ -1,0 +1,58 @@
+---
+layout: default
+---
+<article class="post-page">
+  <header class="post-hero">
+    <a class="post-back mono" href="{{ '/writing/' | relative_url }}">← All writing</a>
+
+    <div class="post-kicker mono">
+      <span>{{ page.category | default: 'Note' }}</span>
+      <span>{{ page.reading_time | default: '4 min' }}</span>
+    </div>
+
+    <h1>{{ page.title }}</h1>
+
+    {% if page.description %}
+      <p class="post-deck">{{ page.description }}</p>
+    {% endif %}
+
+    <div class="post-byline mono">
+      <span>{{ site.author }}</span>
+      <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: '%d.%m.%Y' }}</time>
+    </div>
+  </header>
+
+  <div class="post-progress" aria-hidden="true"><span data-reading-progress></span></div>
+
+  <div class="post-layout">
+    <aside class="post-aside mono" aria-label="Post metadata">
+      <p>Published<br>{{ page.date | date: '%d.%m.%Y' }}</p>
+      {% if page.tags %}
+        <ul class="tag-list" aria-label="Topics">
+          {% for tag in page.tags %}<li>#{{ tag }}</li>{% endfor %}
+        </ul>
+      {% endif %}
+    </aside>
+
+    <div class="post-content" data-post-content>
+      {{ content }}
+    </div>
+
+    <aside class="post-side-note mono" aria-label="Side note">
+      <span class="side-index">[{{ page.index | default: '•' }}]</span>
+      <p>{{ page.side_note | default: 'Ideas recorded before they had the chance to disappear.' }}</p>
+    </aside>
+  </div>
+
+  <nav class="post-next" aria-label="Next article">
+    {% if page.previous %}
+      <span class="mono">Read next</span>
+      <a href="{{ page.previous.url | relative_url }}">
+        <span>{{ page.previous.title }}</span><span aria-hidden="true">↗</span>
+      </a>
+    {% else %}
+      <span class="mono">This is the first entry</span>
+      <a href="{{ '/writing/' | relative_url }}"><span>Return to the archive</span><span aria-hidden="true">↗</span></a>
+    {% endif %}
+  </nav>
+</article>

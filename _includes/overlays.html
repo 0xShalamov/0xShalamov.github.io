@@ -1,0 +1,43 @@
+<div class="overlay menu-overlay" data-menu aria-hidden="true" inert>
+  <div class="overlay-bar">
+    <span>Navigation</span>
+    <button class="key-button" type="button" data-menu-close>Close <kbd>Esc</kbd></button>
+  </div>
+  <nav class="menu-links" aria-label="Menu">
+    <a href="{{ '/' | relative_url }}"><span>01</span>Home</a>
+    <a href="{{ '/writing/' | relative_url }}"><span>02</span>Writing</a>
+    <a href="{{ '/about/' | relative_url }}"><span>03</span>About</a>
+  </nav>
+  <div class="menu-meta">
+    <p>A personal journal about technology,<br>security, and observation.</p>
+    <p class="mono">Moscow · <span data-live-clock>--:--</span></p>
+  </div>
+</div>
+
+<div class="overlay search-overlay" data-search aria-hidden="true" inert>
+  <div class="overlay-bar">
+    <span>Search the archive</span>
+    <button class="key-button" type="button" data-search-close>Close <kbd>Esc</kbd></button>
+  </div>
+
+  <div class="search-shell">
+    <label class="sr-only" for="site-search">Search query</label>
+    <span class="search-prefix" aria-hidden="true">/</span>
+    <input id="site-search" type="search" inputmode="search" autocomplete="off"
+      placeholder="Start typing…" data-search-input>
+    <span class="search-count" data-search-count>{{ site.posts | size }} entries</span>
+  </div>
+
+  <div class="search-results" data-search-results>
+    {% for post in site.posts %}
+      <a class="search-result" href="{{ post.url | relative_url }}"
+        data-search-item
+        data-search-text="{{ post.title | downcase | escape }} {{ post.excerpt | strip_html | downcase | escape }} {{ post.tags | join: ' ' | downcase | escape }}">
+        <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: '%d.%m.%Y' }}</time>
+        <span>{{ post.title }}</span>
+        <span class="search-arrow" aria-hidden="true">↗</span>
+      </a>
+    {% endfor %}
+    <p class="search-empty" data-search-empty hidden>No results. Try a different query.</p>
+  </div>
+</div>
